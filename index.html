@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Beco dos Lanches</title>
+    <style>
+        :root {
+            --madeira-escura: #2d1e18;
+            --amarelo-mostarda: #ffc107;
+            --branco: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image: url('https://img.cdndsgni.com/preview/10276439.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--branco);
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-wrapper {
+            background: rgba(0, 0, 0, 0.75); 
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 3px solid var(--amarelo-mostarda);
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlk0v2LMXzPI2uVcV3KDSVqXWy55_5NeNKCQ&s');
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 { font-size: 3rem; text-transform: uppercase; color: var(--amarelo-mostarda); margin-bottom: 10px; text-shadow: 2px 2px 4px #000; }
+        
+        .container { max-width: 1000px; margin: auto; }
+
+        .menu-section { margin-bottom: 50px; }
+        h2 { border-left: 5px solid var(--amarelo-mostarda); padding-left: 15px; margin-bottom: 20px; font-size: 1.8rem; }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .item-card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .item-card:hover { border-color: var(--amarelo-mostarda); transform: translateY(-5px); }
+
+        .img-item {
+            width: 100%;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: #333;
+        }
+
+        .info-box {
+            background-color: rgba(45, 30, 24, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+            text-align: center;
+            border: 2px dashed var(--amarelo-mostarda);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header>
+            <h1>No Beco dos Lanches</h1>
+            <p>O autêntico podrão raiz!</p>
+        </header>
+
+        <div class="container">
+            <section class="menu-section">
+                <h2>Lanches</h2>
+                <div class="grid-menu" id="lista-lanches"></div>
+            </section>
+
+            <section class="menu-section">
+                <h2>Hot Dogs</h2>
+                <div class="grid-menu" id="lista-dogs"></div>
+            </section>
+
+            <section class="menu-section">
+                <h2>Salgados</h2>
+                <div class="grid-menu" id="lista-salgados"></div>
+            </section>
+
+            <div class="info-box">
+                <h3>📍 Endereço</h3>
+                <p>No Beco dos lanches</p>
+                <h3>⏰ Horário de Funcionamento</h3>
+                <p>Todos os dias: 12:00 às 23:00</p>
+                <h3>💳 Formas de Pagamento</h3>
+                <p>Cartões, PIX e Dinheiro</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cardapio = [
+            // Lanches
+            { cat: 'lanches', nome: 'X-Burguer', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnbFK5MRkRUDddaUfVQOL2HeaFkvPTy1RoGw&s' },
+            { cat: 'lanches', nome: 'X-Burguer Duplo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkxolOUYK0I-IyfRWYjeKLKIZevaLSAZYeDw&s' },
+            { cat: 'lanches', nome: 'X-Salada', img: 'https://static.codepill.com.br/domains/7e4e09e5-31af-44d5-bd1e-428319709832/products/gallery_6a868b45-ddf4-4a4f-b030-dd9172b363fb.jpg' },
+            { cat: 'lanches', nome: 'X-Salada Duplo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrUSCwquV53l00O1lHncY4XmQ_rwtGnGctew&s' },
+            { cat: 'lanches', nome: 'X-Bacon', img: 'https://imagens.jotaja.com/produtos/8ef30e79-2acf-4007-aebc-f880bc868bbf.jpg' },
+            { cat: 'lanches', nome: 'X-Bacon Duplo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQEHFusk7RUXmbH5MeZFV476LWHeeXXpwZmA&s' },
+            { cat: 'lanches', nome: 'X-Egg', img: 'https://assets.unileversolutions.com/recipes-v2/106685.jpg' },
+            { cat: 'lanches', nome: 'X-Egg Duplo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8KniDigYENB6yAxIzKZDcexJjV7tjyuWcVg&s' },
+            { cat: 'lanches', nome: 'X-Linguiça', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE-S-QMdNAfUJw6sAtGDNcco5JHY3ZhyTvQA&s' },
+            { cat: 'lanches', nome: 'X-Linguiça Duplo', img: 'https://imagens.jotaja.com/produtos/4343/7A72F36673C157DC93119C527CD4CBFBDB2401054FC07F302C927BDB66B6D4CB.jpeg' },
+            { cat: 'lanches', nome: 'X-Tudo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBb0srOX-cTDBKfiHrBSZwplI_UEjzRbog9Q&s' },
+            // Dogs
+            { cat: 'dogs', nome: 'Hot Dog', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTOoQRBqsbpUxMHXUkl7MhjA2mj6f_d-mgdg&s' },
+            { cat: 'dogs', nome: 'Hot Dog Duplo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTO7IGCmFkG5EV0aAK80uAjO1y8PWzWJ-Wr1A&s' },
+            { cat: 'dogs', nome: 'Doguinho', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvFt95prf5Zrxgl2Ive6PGwVp3OtdI8cNpwQ&s' },
+            // Salgados
+            { cat: 'salgados', nome: 'Risole', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6udWNINk-l52Sr7zylGxK2Nl3nkBQ7v1FyA&s' },
+            { cat: 'salgados', nome: 'Coxinha', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgHihC-pcg7FySOdObC43rsEbzvOZqj60cWA&s' },
+            { cat: 'salgados', nome: 'Cigarrete', img: 'https://static.itdg.com.br/images/240-240/f2412cb1a5def98f591e423983bb05df/322680-original.jpg' },
+            { cat: 'salgados', nome: 'Bolinha de Queijo', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4xRG6CC7-qPf7007PcBIR6LUzNrdrrHqMaA&s' },
+            { cat: 'salgados', nome: 'Hamburgão', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9na9ZL4ZWsG4pjjYCYElIWSVc3msqlY2dJg&s' }
+        ];
+
+        function carregarMenu() {
+            cardapio.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item-card';
+                div.innerHTML = `
+                    <div class="img-item" style="background-image: url('${item.img}')"></div>
+                    <h3>${item.nome}</h3>
+                `;
+                
+                if (item.cat === 'lanches') document.getElementById('lista-lanches').appendChild(div);
+                else if (item.cat === 'dogs') document.getElementById('lista-dogs').appendChild(div);
+                else document.getElementById('lista-salgados').appendChild(div);
+            });
+        }
+
+        carregarMenu();
+    </script>
+</body>
+</html>
